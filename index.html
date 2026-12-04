@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="&#x8D5B;&#x535A;&#x62DC;&#x795E; &#xB7; &#x521D;&#x4E00;&#x5341;&#x4E94;&#x4E91;&#x4E0A;&#x7948;&#x798F;&#xFF1A;&#x5BB6;&#x4E2D;&#x795E;&#x9F9B;&#x5B89;&#x5949;&#x798F;&#x7984;&#x5BFF;&#x3001;&#x8D22;&#x795E;&#x8D75;&#x516C;&#x660E;&#x3001;&#x503C;&#x5E74;&#x592A;&#x5C81;&#x4E0E;&#x571F;&#x5730;&#x795E;&#xFF0C;&#x53EF;&#x732E;&#x4F9B;&#x3001;&#x4E0A;&#x4E09;&#x70B7;&#x9999;&#x3001;&#x53E9;&#x62DC;&#x7948;&#x798F;&#xFF0C;&#x529F;&#x5FB7;&#x968F;&#x8EAB;&#x8BB0;&#x5F55;&#x3002;">
+<meta name="theme-color" content="#160b06">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiM4ZjE3MjAiLz48cmVjdCB4PSI1IiB5PSI1IiB3aWR0aD0iNTQiIGhlaWdodD0iNTQiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGM4NzciIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMyIiB5PSI0NiIgZm9udC1zaXplPSI0MCIgZm9udC1mYW1pbHk9IlNpbVN1bixzZXJpZiIgZmlsbD0iI2YwYzg3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+56aPPC90ZXh0Pjwvc3ZnPg==">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cheanshun.github.io/baishen/">
+<link rel="canonical" href="https://cheanshun.github.io/baishen/">
+<meta property="og:title" content="&#x8D5B;&#x535A;&#x62DC;&#x795E; &#xB7; &#x521D;&#x4E00;&#x5341;&#x4E94;&#x4E91;&#x4E0A;&#x7948;&#x798F;">
+<meta property="og:description" content="&#x5BB6;&#x4E2D;&#x795E;&#x9F9B;&#xFF1A;&#x798F;&#x7984;&#x5BFF;&#x3001;&#x8D22;&#x795E;&#x8D75;&#x516C;&#x660E;&#x3001;&#x503C;&#x5E74;&#x592A;&#x5C81;&#x3001;&#x571F;&#x5730;&#x795E;&#x3002;&#x732E;&#x4F9B;&#x3001;&#x4E0A;&#x9999;&#x3001;&#x53E9;&#x62DC;&#xFF0C;&#x5FC3;&#x8BDA;&#x5219;&#x7075;&#x3002;">
+<meta property="og:image" content="https://cheanshun.github.io/baishen/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cheanshun.github.io/baishen/share-card.jpg">
+
 <title>&#x8D5B;&#x535A;&#x62DC;&#x795E; &#xB7; &#x521D;&#x4E00;&#x5341;&#x4E94;&#x4E91;&#x4E0A;&#x7948;&#x798F;</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
     --ink:#f0e3c8;
@@ -754,7 +767,7 @@
   <div class="today-strip">
     <span class="item">&#x516C;&#x5386; <b id="solarText">--</b></span>
     <span class="item">&#x519C;&#x5386; <b id="lunarText" class="gold">--</b></span>
-    <span class="item">&#x751F;&#x8096; <b id="zodiacText" class="gold">--</b></span>
+    <span class="item">&#x6D41;&#x5E74; <b id="zodiacText" class="gold">--</b></span>
     <span class="item">&#x503C;&#x5E74;&#x592A;&#x5C81; <b id="todayTaisui" class="gold">--</b></span>
     <span class="lucky-day" id="luckyDay">&#x4ECA;&#x65E5;&#x6714;&#x671B;&#x5409;&#x65E5; &#xB7; &#x5B9C;&#x796D;&#x62DC;</span>
   </div>
@@ -1213,9 +1226,9 @@ function todayText(){
   document.getElementById("zodiacText").textContent = "\u5C5E"+l.zodiac;
   var ts = TaiSui60[l.ganZhiYear] || "--";
   document.getElementById("todayTaisui").textContent = l.ganZhiYear+" \u00B7 "+ts+"\u5927\u5C06\u519B";
-  if(l.isChuyi || l.isShiwu){
-    document.getElementById("luckyDay").classList.add("show");
-  }
+  var lucky = document.getElementById("luckyDay");
+  if(l.isChuyi || l.isShiwu){ lucky.classList.add("show"); }
+  else { lucky.classList.remove("show"); }
   return l;
 }
 
@@ -1237,7 +1250,7 @@ function renderTaisui(y){
   document.getElementById("tsGanzhi").textContent = gz+"\u5E74";
   document.getElementById("tsJiangjun").textContent = jj+"\u5927\u5C06\u519B";
   document.getElementById("tsDesc").textContent =
-    y+"\u5E74\u503C\u5E74\u592A\u5C81 \u00B7 \u638C\u7BA1\u5168\u5E74\u5409\u51F6\u7978\u798F";
+    "\u519C\u5386"+y+"\u5E74\u503C\u5E74\u592A\u5C81 \u00B7 \u638C\u7BA1\u5168\u5E74\u5409\u51F6\u7978\u798F";
   document.getElementById("taisuiNameplate").textContent = gz+"\u5E74 \u00B7 "+jj;
   document.getElementById("taisuiDuty").textContent = "\u53F8\u804C\uFF1A"+gz+"\u5E74\u503C\u5E74\u638C\u8FD0 \u00B7 \u6D41\u5E74\u5B88\u62A4";
 
@@ -1260,7 +1273,7 @@ function renderTaisui(y){
   var hotList = [];
   fans.forEach(function(f){ if(hotList.indexOf(f.zodiac)<0) hotList.push(f.zodiac) });
   document.getElementById("tsTip").innerHTML =
-    "<b>\u5B89\u592A\u5C81\u63D0\u793A\uFF1A</b>"+y+"\u5E74\u4E3A"+gz+"\u5E74\uFF0C\u503C\u5E74\u592A\u5C81\u4E3A<b>"+jj+"\u5927\u5C06\u519B</b>\uFF1B"+
+    "<b>\u5B89\u592A\u5C81\u63D0\u793A\uFF1A</b>\u519C\u5386"+y+"\u5E74\uFF08"+gz+"\u5E74\uFF09\uFF0C\u503C\u5E74\u592A\u5C81\u4E3A<b>"+jj+"\u5927\u5C06\u519B</b>\uFF1B"+
     "\u4ECA\u5E74\u4E0E\u592A\u5C81\u76F8\u72AF\u7684\u751F\u8096\u5171 <b>"+hotList.length+"</b> \u4E2A\uFF08\u503C\u3001\u51B2\u3001\u5211\u3001\u5BB3\u3001\u7834\u4E94\u7C7B\u5168\u8BA1\uFF09\uFF1A<b>"+hotList.map(function(z){return "\u5C5E"+z}).join("\u3001")+"</b>\uFF0C\u53EF\u4E8E\u6B63\u6708\u521D\u516B\u6216\u6B63\u6708\u5341\u4E94\u524D\u5907\u592A\u5C81\u7B26\u4E0E\u516D\u658B\u8BDA\u5FC3\u796D\u62DC\uFF0C\u9022\u521D\u4E00\u3001\u5341\u4E94\u7EED\u9999\u3002";
 
   var btns = document.querySelectorAll("#yearPicker button");
@@ -1340,20 +1353,21 @@ function spawnSmoke(s){
 }
 
 function incenseTick(){
+  if(document.hidden) return;
   var now = Date.now();
   sticks = sticks.filter(function(s){
     if(now - s.born > s.life){ s.el.remove(); return false; }
     var p = (now - s.born) / s.life;
     var h = Math.max(6, STICK_BASE_H * (1 - p));
     s.el.style.height = h + "px";
-    if(now - s.smokeAt > 460 + Math.random()*320){
+    if(now - s.smokeAt > 780 + Math.random()*380){
       s.smokeAt = now;
       spawnSmoke(s);
     }
     return true;
   });
 }
-setInterval(incenseTick, 90);
+setInterval(incenseTick, 110);
 
 /* =========================================================
  * \u516D\u3001\u732E\u4F9B\uFF1A\u4F9B\u54C1\u6446\u4E0A\u4F9B\u684C\uFF08SVG \u4F9B\u54C1\u76D8\uFF09
@@ -1388,8 +1402,10 @@ function offerItems(btn){
   var items = list.querySelectorAll("li");
   var altarItems = card.querySelector(".altar-items");
   var existing = altarItems.querySelectorAll(".offering-obj");
+  var filled = altarItems.dataset.filled === "1";
 
-  if(existing.length === 0){
+  if(!filled){
+    altarItems.dataset.filled = "1";
     items.forEach(function(li, idx){
       setTimeout(function(){
         var type = li.dataset.icon || "gao";
@@ -1402,6 +1418,7 @@ function offerItems(btn){
         li.classList.add("lit");
       }, idx * 150);
     });
+    return true;
   } else {
     existing.forEach(function(obj, idx){
       setTimeout(function(){
@@ -1411,6 +1428,7 @@ function offerItems(btn){
       }, idx * 90);
     });
     items.forEach(function(li){ li.classList.add("lit") });
+    return false;
   }
 }
 
@@ -1427,10 +1445,10 @@ function loadMerit(){
     var raw = localStorage.getItem(STORAGE_KEY);
     if(!raw) return;
     var d = JSON.parse(raw);
-    if(typeof d.total === "number") totalMerit = d.total;
+    if(typeof d.total === "number" && isFinite(d.total) && d.total >= 0) totalMerit = d.total;
     if(d.deity){
       Object.keys(deityMerit).forEach(function(id){
-        if(typeof d.deity[id] === "number") deityMerit[id] = d.deity[id];
+        if(typeof d.deity[id] === "number" && isFinite(d.deity[id]) && d.deity[id] >= 0) deityMerit[id] = d.deity[id];
       });
     }
   }catch(e){ /* \u5B58\u50A8\u4E0D\u53EF\u7528\u65F6\u6309\u96F6\u5904\u7406 */ }
@@ -1460,6 +1478,7 @@ function addMerit(n){
   saveMerit();
 }
 function cardMeritAdd(card, n){
+  if(typeof deityMerit[card.id] !== "number") deityMerit[card.id] = 0;
   deityMerit[card.id] += n;
   card.querySelector(".deity-merit b").textContent = deityMerit[card.id];
   addMerit(n);
@@ -1532,10 +1551,10 @@ document.querySelectorAll(".prayer-mat").forEach(function(mat){
 
 document.querySelectorAll(".btn-offer").forEach(function(btn){
   btn.addEventListener("click", function(){
-    offerItems(btn);
+    var first = offerItems(btn);
     var card = btn.closest(".deity-card");
     showToast("\u4F9B\u54C1\u5DF2\u6446\u4E0A\u4F9B\u684C\uFF0C\u8BDA\u5FC3\u5DF2\u5230\uFF0C\u795E\u660E\u5DF2\u77E5", card);
-    cardMeritAdd(card, 2);
+    if(first) cardMeritAdd(card, 2);
   });
 });
 
@@ -1562,6 +1581,7 @@ setInterval(function(){
     var wasFollowing = (selectedYear === currentYear);
     currentYear = ly;
     if(wasFollowing) selectedYear = ly;
+    if(selectedYear < Math.max(2024, currentYear-2) || selectedYear > currentYear+17) selectedYear = currentYear;
     buildYearPicker();
     renderTaisui(selectedYear);
     todayText();
