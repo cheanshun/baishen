@@ -743,6 +743,59 @@
     *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
     html{scroll-behavior:auto}
   }
+  /* ===== &#x5206;&#x4EAB; ===== */
+  .merit-right{display:flex;align-items:center;gap:12px;min-width:0}
+  .btn-share{
+    font:inherit;font-size:12px;letter-spacing:.12em;flex:0 0 auto;
+    padding:5px 13px;border-radius:999px;
+    color:var(--gold-bright);background:rgba(216,169,78,.1);
+    border:1px solid rgba(216,169,78,.45);transition:.2s;
+  }
+  .btn-share:hover{background:rgba(216,169,78,.22);border-color:var(--gold)}
+  .btn-share:active{transform:translateY(1px)}
+  footer .foot-share-row{margin-top:14px}
+  .share-mask{
+    position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+    padding:20px;background:rgba(10,5,3,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .share-mask.show{display:flex}
+  .share-panel{
+    width:100%;max-width:420px;text-align:center;
+    background:linear-gradient(180deg,#2a120a,#1c0d07);
+    border:1px solid rgba(216,169,78,.5);border-radius:14px;
+    padding:22px 20px 18px;box-shadow:0 18px 48px rgba(0,0,0,.55);
+  }
+  .share-panel h3{
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    color:var(--gold-bright);font-size:20px;letter-spacing:.18em;margin-bottom:10px;
+  }
+  .share-tip{font-size:12.5px;color:var(--ink-dim);line-height:1.7;margin-bottom:14px}
+  .share-url{display:flex;gap:8px;margin-bottom:12px}
+  .share-url input{
+    flex:1;min-width:0;padding:9px 10px;outline:none;
+    background:rgba(0,0,0,.35);border:1px solid rgba(216,169,78,.3);border-radius:8px;
+    color:var(--ink);font-size:12px;
+  }
+  .share-url button{
+    flex:0 0 auto;padding:0 14px;border-radius:8px;
+    border:1px solid var(--gold);background:rgba(216,169,78,.15);
+    color:var(--gold-bright);font-size:13px;
+  }
+  .share-wechat{
+    font-size:12px;color:var(--gold);line-height:1.7;
+    padding:10px 12px;margin-bottom:16px;
+    border:1px dashed rgba(216,169,78,.35);border-radius:8px;
+  }
+  .share-close{
+    width:100%;padding:10px;border-radius:10px;
+    border:1px solid rgba(216,169,78,.45);background:transparent;
+    color:var(--ink-dim);font-size:13px;letter-spacing:.1em;
+  }
+  @media (max-width:640px){
+    .merit-right{gap:8px}
+    .btn-share{font-size:11px;padding:4px 10px;letter-spacing:.06em}
+    .merit-bar .merit-count{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -750,7 +803,10 @@
 <!-- ===== &#x529F;&#x5FB7;&#x7C3F;&#xFF08;&#x5438;&#x9876;&#xFF09; ===== -->
 <div class="merit-bar">
   <div class="brand">&#x8D5B;&#x535A;&#x62DC;&#x795E;</div>
-  <div class="merit-count">&#x529F;&#x5FB7;&#x7C3F; &#xB7; &#x5DF2;&#x79EF; <b id="totalMerit">0</b> &#x529F;&#x5FB7;</div>
+  <div class="merit-right">
+    <div class="merit-count">&#x529F;&#x5FB7;&#x7C3F; &#xB7; &#x5DF2;&#x79EF; <b id="totalMerit">0</b> &#x529F;&#x5FB7;</div>
+    <button class="btn-share" id="shareBtnTop" type="button">&#x5206;&#x4EAB;</button>
+  </div>
 </div>
 
 <!-- ===== &#x9876;&#x90E8;&#x6A2A;&#x5E45; ===== -->
@@ -1071,6 +1127,7 @@
   <div class="foot-seal">&#x798F;</div>
   <div>&#x5FC3;&#x8BDA;&#x5219;&#x7075; &#xB7; &#x6240;&#x613F;&#x7686;&#x6210;</div>
   <div class="copyright">&#xA9; 2026 &#x5236;&#x4F5C;&#x8005;&#xFF1A;&#x8F66;&#x5764;&#x5FB7; &#xB7; &#x8D5B;&#x535A;&#x62DC;&#x795E; &#xB7; &#x7248;&#x6743;&#x6240;&#x6709;</div>
+  <div class="foot-share-row"><button class="btn-share" id="shareBtnFoot" type="button">&#x5206;&#x4EAB;&#x6B64;&#x9875;</button></div>
   <div class="visitors">&#x8BBF;&#x5BA2; <b id="busuanzi_value_site_uv">&#x2014;</b> &#x4EBA; &#xB7; &#x7D2F;&#x8BA1;&#x8BBF;&#x95EE; <b id="busuanzi_value_site_pv">&#x2014;</b> &#x6B21;</div>
   <div class="disclaimer">&#x672C;&#x9875;&#x4E3A;&#x8D5B;&#x535A;&#x6C11;&#x4FD7;&#x4E92;&#x52A8;&#x9875;&#xFF0C;&#x795E;&#x4F4D;&#x4E0E;&#x4F9B;&#x54C1;&#x4F9D;&#x636E;&#x4F20;&#x7EDF;&#x6C11;&#x4FD7;&#x5E38;&#x8BC6;&#x6392;&#x5E03;&#xFF0C;&#x4EC5;&#x4F9B;&#x6587;&#x5316;&#x4F53;&#x9A8C;&#x4E0E;&#x5A31;&#x4E50;&#x53C2;&#x8003;&#xFF0C;&#x4E0D;&#x6784;&#x6210;&#x4EFB;&#x4F55;&#x73B0;&#x5B9E;&#x5B97;&#x6559;&#x5EFA;&#x8BAE;&#x3002;</div>
 </footer>
@@ -1559,6 +1616,67 @@ document.querySelectorAll(".btn-offer").forEach(function(btn){
 });
 
 /* =========================================================
+ * \u4E03\u4E4B\u4E8C\u3001\u5206\u4EAB
+ * ========================================================= */
+var SHARE_URL_FALLBACK = "https://cheanshun.github.io/baishen/";
+var SHARE_TITLE = "\u8D5B\u535A\u62DC\u795E \u00B7 \u521D\u4E00\u5341\u4E94\u4E91\u4E0A\u7948\u798F";
+var SHARE_TEXT = "\u5BB6\u4E2D\u795E\u9F9B\uFF1A\u798F\u7984\u5BFF\u3001\u8D22\u795E\u8D75\u516C\u660E\u3001\u503C\u5E74\u592A\u5C81\u3001\u571F\u5730\u795E\u3002\u732E\u4F9B\u3001\u4E0A\u9999\u3001\u53E9\u62DC\uFF0C\u5FC3\u8BDA\u5219\u7075\u3002";
+function isWeixin(){ return /MicroMessenger/i.test(navigator.userAgent) }
+function shareUrlNow(){
+  var proto = location.protocol;
+  if(proto === "http:" || proto === "https:"){ return location.href.split("#")[0] }
+  return SHARE_URL_FALLBACK;
+}
+function openSharePanel(){
+  document.getElementById("shareUrlInput").value = shareUrlNow();
+  document.getElementById("shareTip").textContent = isWeixin()
+    ? "\u5FAE\u4FE1\u5185\u8BF7\u70B9\u53F3\u4E0A\u89D2\u300C\u00B7\u00B7\u00B7\u300D\uFF0C\u9009\u300C\u5206\u4EAB\u7ED9\u670B\u53CB\u300D\u6216\u300C\u5206\u4EAB\u5230\u670B\u53CB\u5708\u300D"
+    : "\u590D\u5236\u94FE\u63A5\u53D1\u7ED9\u670B\u53CB\uFF0C\u6216\u5728\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u540E\u7528\u7CFB\u7EDF\u5206\u4EAB";
+  document.getElementById("shareWechat").style.display = isWeixin() ? "block" : "none";
+  document.getElementById("shareMask").classList.add("show");
+}
+function closeSharePanel(){ document.getElementById("shareMask").classList.remove("show") }
+function doShare(){
+  var u = shareUrlNow();
+  if(navigator.share && !isWeixin()){
+    navigator.share({title:SHARE_TITLE, text:SHARE_TEXT, url:u}).catch(function(){});
+    return;
+  }
+  openSharePanel();
+}
+function copyShareUrl(){
+  var input = document.getElementById("shareUrlInput");
+  var u = input.value;
+  function done(){ showToast("\u94FE\u63A5\u5DF2\u590D\u5236\uFF0C\u53BB\u7C98\u8D34\u7ED9\u670B\u53CB\u5427") }
+  function manual(){
+    input.focus();
+    if(input.select){ input.select(); }
+    if(input.setSelectionRange){ input.setSelectionRange(0, 99999); }
+    var ok = false;
+    try{ ok = document.execCommand("copy") }catch(e){}
+    if(ok){ done() } else { showToast("\u8BF7\u957F\u6309\u94FE\u63A5\u624B\u52A8\u590D\u5236") }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u).then(done, manual);
+  } else { manual(); }
+}
+function bindShareUI(){
+  var topBtn = document.getElementById("shareBtnTop");
+  var footBtn = document.getElementById("shareBtnFoot");
+  var closeBtn = document.getElementById("shareClose");
+  var copyBtn = document.getElementById("copyBtn");
+  var mask = document.getElementById("shareMask");
+  if(topBtn){ topBtn.addEventListener("click", doShare) }
+  if(footBtn){ footBtn.addEventListener("click", doShare) }
+  if(closeBtn){ closeBtn.addEventListener("click", closeSharePanel) }
+  if(copyBtn){ copyBtn.addEventListener("click", copyShareUrl) }
+  if(mask){ mask.addEventListener("click", function(e){ if(e.target === this){ closeSharePanel() } }) }
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSharePanel() } });
+}
+if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", bindShareUI) }
+else { bindShareUI() }
+
+/* =========================================================
  * \u516B\u3001\u521D\u59CB\u5316
  * ========================================================= */
 /* \u503C\u5E74\u592A\u5C81\u4E13\u533A\u5927\u56FE\u590D\u7528\u592A\u5C81\u5361\u795E\u50CF\uFF0C\u907F\u514D\u540C\u4E00\u5F20\u56FE\u5185\u5D4C\u4E24\u4EFD */
@@ -1593,6 +1711,19 @@ setInterval(function(){
 }, 60000);
 </script>
 <div class="toast" id="globalToast"></div>
+
+<div class="share-mask" id="shareMask">
+  <div class="share-panel" role="dialog" aria-modal="true" aria-label="&#x5206;&#x4EAB;&#x6B64;&#x9875;">
+    <h3>&#x5206;&#x4EAB;&#x6B64;&#x9875;</h3>
+    <p class="share-tip" id="shareTip">&#x590D;&#x5236;&#x94FE;&#x63A5;&#x53D1;&#x7ED9;&#x670B;&#x53CB;&#xFF0C;&#x6216;&#x5728;&#x6D4F;&#x89C8;&#x5668;&#x4E2D;&#x6253;&#x5F00;&#x540E;&#x5206;&#x4EAB;</p>
+    <div class="share-url">
+      <input id="shareUrlInput" type="text" readonly aria-label="&#x5206;&#x4EAB;&#x94FE;&#x63A5;">
+      <button id="copyBtn" type="button">&#x590D;&#x5236;</button>
+    </div>
+    <div class="share-wechat" id="shareWechat">&#x5FAE;&#x4FE1;&#x5185;&#xFF1A;&#x70B9;&#x53F3;&#x4E0A;&#x89D2;&#x300C;&#xB7;&#xB7;&#xB7;&#x300D;&#x2192; &#x5206;&#x4EAB;&#x7ED9;&#x670B;&#x53CB; / &#x5206;&#x4EAB;&#x5230;&#x670B;&#x53CB;&#x5708;</div>
+    <button class="share-close" id="shareClose" type="button">&#x5173;&#x95ED;</button>
+  </div>
+</div>
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
