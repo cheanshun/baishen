@@ -1636,13 +1636,40 @@ function openSharePanel(){
   document.getElementById("shareMask").classList.add("show");
 }
 function closeSharePanel(){ document.getElementById("shareMask").classList.remove("show") }
+function isTouchMobile(){
+  var ua = navigator.userAgent;
+  if(/Android|iPhone|iPod|iPad|Mobile|HarmonyOS/i.test(ua)){ return true }
+  if(/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1){ return true }
+  return false;
+}
+function legacyCopy(u, done, fail){
+  var input = document.getElementById("shareUrlInput");
+  input.value = u;
+  input.focus();
+  if(input.select){ input.select(); }
+  if(input.setSelectionRange){ input.setSelectionRange(0, 99999); }
+  var ok = false;
+  try{ ok = document.execCommand("copy") }catch(e){}
+  if(ok){ done() } else { fail() }
+}
+function copyUrlDirect(){
+  var u = shareUrlNow();
+  function done(){ showToast("\u94FE\u63A5\u5DF2\u590D\u5236\uFF0C\u7C98\u8D34\u5373\u53EF\u5206\u4EAB") }
+  function fail(){ openSharePanel() }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u).then(done, function(){ legacyCopy(u, done, fail) });
+  } else {
+    legacyCopy(u, done, fail);
+  }
+}
 function doShare(){
   var u = shareUrlNow();
-  if(navigator.share && !isWeixin()){
+  if(isWeixin()){ openSharePanel(); return }
+  if(isTouchMobile() && navigator.share){
     navigator.share({title:SHARE_TITLE, text:SHARE_TEXT, url:u}).catch(function(){});
     return;
   }
-  openSharePanel();
+  copyUrlDirect();
 }
 function copyShareUrl(){
   var input = document.getElementById("shareUrlInput");
